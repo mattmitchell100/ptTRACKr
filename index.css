@@ -5,6 +5,15 @@
 :root {
   --page-pad-x: 0.5rem;
   --page-pad-y: 0.5rem;
+
+  --accent-300: #fdba74;
+  --accent-500: #f97316;
+  --accent-600: #ea580c;
+  --accent-tint-05: rgba(249, 115, 22, 0.05);
+  --accent-tint-10: rgba(249, 115, 22, 0.10);
+  --accent-tint-20: rgba(249, 115, 22, 0.20);
+  --accent-tint-40: rgba(249, 115, 22, 0.40);
+  --accent-glow: 0 0 40px rgba(249, 115, 22, 0.35);
 }
 
 @media (min-width: 1024px) {
@@ -19,3 +28,52 @@
     @apply bg-slate-900 text-slate-50 font-sans;
   }
 }
+
+@layer utilities {
+  .text-accent-300 { color: var(--accent-300); }
+  .text-accent-500 { color: var(--accent-500); }
+  .bg-accent-500 { background-color: var(--accent-500); }
+  .bg-accent-600 { background-color: var(--accent-600); }
+  .hover\:bg-accent-500:hover { background-color: var(--accent-500); }
+  .bg-accent-tint-05 { background-color: var(--accent-tint-05); }
+  .bg-accent-tint-10 { background-color: var(--accent-tint-10); }
+  .border-accent-500 { border-color: var(--accent-500); }
+  .border-accent-tint-40 { border-color: var(--accent-tint-40); }
+  .hover\:border-accent-tint-40:hover { border-color: var(--accent-tint-40); }
+  .hover\:border-accent-500:hover { border-color: var(--accent-500); }
+  .shadow-accent-glow { box-shadow: 0 0 30px var(--accent-tint-40); }
+  .tab-num { font-variant-numeric: tabular-nums; }
+  .court-stroke { stroke: var(--accent-500); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes ringPulse {
+  0% { box-shadow: 0 0 0 0 var(--accent-tint-40); }
+  70% { box-shadow: 0 0 0 18px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+.fade-up { animation: fadeUp 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.ring-pulse { animation: ringPulse 2s ease-out infinite; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+section[id] { scroll-margin-top: 80px; }
